@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard Monitoring Realisasi PKB — UPTD PPRD Wilayah Samarinda</title>
+<link rel="stylesheet" href="css/01-app.css">
+</head>
+<body>
+<div id="demoBanner" style="position:fixed;right:16px;bottom:16px;max-width:360px;z-index:99999;background:#FFF4D6;color:#5A3D00;font:600 12.5px/1.45 system-ui,sans-serif;padding:9px 14px;border:1px solid #F0C36B;border-radius:10px;box-shadow:0 4px 14px rgba(0,0,0,.12)">🧪 VERSI DEMO PORTOFOLIO — angka realisasi & target sudah diacak (bukan data resmi). Sinkronisasi server dimatikan.</div>
+<div class="loader" id="loader"><div style="text-align:center"><div class="spin"></div>
+  <div style="font-weight:700;color:var(--ink-2)">Memuat Dashboard PKB…</div></div></div>
+
+<div id="app">
+  <aside id="side">
+    <div class="brand">
+      <div class="logo">P</div>
+      <div class="txt"><b>Monitoring PKB</b><span>UPTD PPRD Samarinda</span></div>
+    </div>
+    <nav class="nav" id="nav"></nav>
+    <div class="side-foot"><div style="font-weight:700;color:#fff;margin-bottom:6px;letter-spacing:.2px">© 2026 Hani</div>Sumber data: <b>file Excel</b><br><span id="liveStamp">Offline • tersimpan di perangkat</span><br><span style="opacity:.55">Versi 23 Nov 2026 · sinkron Google Drive</span></div>
+  </aside>
+  <div class="scrim" id="scrim" onclick="UI.closeSide()"></div>
+
+  <div id="main">
+    <header id="top">
+      <button class="menu-btn" onclick="UI.toggleSide()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+      <div class="page-title" id="pageTitle">Executive Dashboard<small id="pageSub">Ringkasan kinerja UPTD</small></div>
+      <div class="filter-grp" id="filters"></div>
+    </header>
+    <main id="view"></main>
+  </div>
+</div>
+
+<div class="ov" id="overlay"></div>
+<div id="toast"></div>
+
+<script src="vendor/chart.umd.js"></script>
+<script src="vendor/xlsx.full.min.js"></script>
+<script src="vendor/jspdf.umd.min.js"></script>
+<script src="vendor/jspdf.plugin.autotable.js"></script>
+<script src="vendor/html2canvas.min.js"></script>
+<script src="data/live-cfg.js"></script>
+<script src="data/seed.js"></script>
+<script src="js/01-dashboard-monitoring-pkb-uptd-pprd-wilay.js"></script>
+<script src="js/02-model-perhitungan-turunan-semua-otomatis.js"></script>
+<script src="js/03-ui-layer.js"></script>
+<script src="js/04-pages.js"></script>
+<script src="js/05-pages-lanjutan-ytd-target-tahunan.js"></script>
+<script src="js/06-data-module-impor-ekspor-backup-restore-.js"></script>
+<script src="js/07-live-baca-saja-data-dari-google-drive.js"></script>
+<script src="js/08-bootstrap.js"></script>
+</body>
+</html>

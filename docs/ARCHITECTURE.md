@@ -1,27 +1,27 @@
-# Arsitektur — Monitoring PKB
+# Architecture: Monitoring PKB
 
 ```mermaid
 flowchart LR
-  K[Kasir & admin] -->|isi realisasi| GS[(Google Sheets<br/>folder Drive)]
-  GS --> AS[Apps Script Web App<br/>baca-saja · token · cache]
-  AS -->|JSON| FE[Frontend statis<br/>Chart.js · jsPDF · SheetJS]
-  FE --> PIM[Pimpinan / dashboard TV]
-  FE -->|cache lokal| LS[(localStorage<br/>tampil instan)]
-  FE -. mode demo .-> D[data/seed.js sintetis]
+  K[Cashiers & admin] -->|enter revenue| GS[(Google Sheets<br/>Drive folder)]
+  GS --> AS[Apps Script web app<br/>read-only · token · cache]
+  AS -->|JSON| FE[Static frontend<br/>Chart.js · jsPDF · SheetJS]
+  FE --> PIM[Management / TV dashboard]
+  FE -->|local cache| LS[(localStorage<br/>instant display)]
+  FE -. demo mode .-> D[data/seed.js synthetic]
 ```
 
-- **Sumber data**: Google Sheets yang sudah biasa dipakai tim, tidak perlu aplikasi input baru.
-- **Backend Apps Script** menjadi satu-satunya pintu ke Drive dan hanya mengirim data yang dibutuhkan dashboard.
-- **Frontend** menghitung KPI turunan (capaian target, YTD, early warning) dan menyimpan cache agar dashboard langsung tampil.
+- **Data source**: the Google Sheets the team already uses, so no new input app was needed.
+- **Apps Script backend** is the only gateway to Drive and sends only what the dashboard needs.
+- **Frontend** calculates derived KPIs (target achievement, year to date, early warning) and caches data so the dashboard opens instantly.
 
-## Struktur folder
+## Folder structure
 ```
-frontend/          # tampilan (HTML + CSS + modul JavaScript), bisa di-host statis
+frontend/          # display layer (HTML + CSS + JavaScript modules), static hosting
   index.html
-  css/             # gaya & tema
-  js/              # modul aplikasi, urut sesuai nomor (00-config dimuat pertama)
-  vendor/          # pustaka pihak ketiga yang di-bundle (bila ada)
-  data/            # DATA DEMO sintetis untuk mode tanpa server
-backend/           # skema database / layanan server
-docs/              # dokumentasi & tangkapan layar
+  css/             # styles and themes
+  js/              # app modules, loaded in numbered order (00-config first)
+  vendor/          # bundled third-party libraries (if any)
+  data/            # SYNTHETIC demo data for serverless mode
+backend/           # database schema / server-side service
+docs/              # documentation and screenshots
 ```

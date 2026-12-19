@@ -1,9 +1,9 @@
-# Backend Monitoring PKB — Google Apps Script (baca-saja)
+# Monitoring PKB backend: Google Apps Script (read-only)
 
-Data realisasi harian/bulanan dikelola tim di Google Sheets (Drive). `apps-script/Code.gs` di-deploy sebagai **Web App** yang:
-- membaca file di **satu folder yang diizinkan** saja (ID folder di Script Properties, bukan di kode),
-- memeriksa **token** dengan perbandingan hash,
-- membatasi laju permintaan dan meng-cache hasil 5 menit,
-- hanya punya izin `drive.readonly` & `spreadsheets.readonly`, **tidak ada endpoint tulis**.
+Daily and monthly revenue data is kept by the team in Google Sheets (Drive). `apps-script/Code.gs` is deployed as a **web app** that:
+- reads files from **one allowed folder** only (folder ID in Script Properties, not in code),
+- checks an access **token** using a hash comparison,
+- rate-limits requests and caches results for 5 minutes,
+- has only `drive.readonly` and `spreadsheets.readonly` scopes, with **no write endpoint**.
 
-Kontrak API ada di komentar kepala `Code.gs`. Frontend membaca `frontend/config.json` (lihat `config.example.json`) saat deploy; berkas ini tidak di-commit.
+The API contract is in the header comment of `Code.gs`. At deploy time the frontend reads `frontend/config.json` (see `config.example.json`); that file is not committed.
